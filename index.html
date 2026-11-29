@@ -530,17 +530,18 @@ mjx-container svg { display: inline-block; }
 
 <div data-tab="deploy" hidden>
 <section id="deploy" style="margin-top:22px">
-  <div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-    <div class="tile"><div class="k">Kite height on mast, h</div><div class="v" id="dTH">–</div><div class="s">above the fo'c'sle deck · mast top 8.7 m (estimated)</div></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">Kite height on mast, h</div><div class="v" id="dTH">–</div><div class="s">above the fo'c'sle deck · existing mast top 8.7 m (reference)</div></div>
     <div class="tile"><div class="k">Side force at the grip</div><div class="v" id="dTF">–</div><div class="s" id="dTFs">–</div></div>
     <div class="tile lead"><div class="k">Base moment, M = side force × h</div><div class="v" id="dTM">–</div><div class="s" id="dTMs">–</div></div>
+    <div class="tile"><div class="k">Per metre of mast, M ÷ h</div><div class="v" id="dTP">–</div><div class="s">moment added by each extra metre of height</div></div>
   </div>
 
   <div class="dp-stage">
     <div class="dp-hint">Drag the kite (or select it and use ↑ ↓)</div>
     <svg id="dScene" viewBox="0 0 900 640" role="img" aria-label="Side view of the kite on the foremast; drag the kite to change its height"></svg>
   </div>
-  <p class="dp-est"><b>Mast height is an estimate.</b> The 8.7 m mast top (above the fo'c'sle deck) was scaled off the GA drawing, not taken from a dimensioned foremast drawing. Replace it with the real foremast height when we have it: <code class="mono">DEPLOY.MAST_TOP_M</code> in the script.</p>
+  <p class="dp-est"><b>The 8.7 m mast is a reference case.</b> It is the Solar Susie's existing foremast (scaled off the GA drawing), which the design replaces, so the new mast's height is still open. Because <i>M</i> = <i>F</i><sub>side</sub> × <i>h</i>, the moment grows by about the side force for every extra metre of mast, a little more because the wind is stronger higher up. Choosing the height is next semester's work: the floor is a mast tall enough for the canopy to open clear of the deck, and the ceiling is roughly 32 m above the fo'c'sle, where the mast would start to exceed the ship's 43.8 m air draft. Change <code class="mono">DEPLOY.MAST_TOP_M</code> in the script to try another height.</p>
 
   <div class="pt-ctl" style="margin-top:12px">
     <div class="ctl">
@@ -1391,7 +1392,7 @@ document.querySelector(".seg").addEventListener("keydown", e => {
 //  height on the mast, plus the ship's own headwind.
 // =====================================================================
 const DEPLOY = {
-  MAST_TOP_M: 8.7,        // mast structure top above fo'c'sle deck (GA drawing, 14.45 px/m)
+  MAST_TOP_M: 8.7,        // existing foremast top above fo'c'sle deck (GA drawing, 14.45 px/m); reference case, new mast height TBD
   DECKHOUSE_M: 2.4,       // deckhouse top above fo'c'sle deck: bottom of the carriage track
   DECK_ABOVE_WL_M: 11.5,  // fo'c'sle deck above the 11 m design waterline (22.5 m above baseline)
   GUST: 1.16,             // ABS pub. 315 gust factor (while-filling case)
@@ -1463,7 +1464,7 @@ for (let y = dMastTop, k = 0; y < dMastBot - 1; y += 14, k++) {
 }
 del("path", { d: dLat, stroke: "var(--ink-3)", "stroke-width": 1, fill: "none", opacity: 0.7 });
 del("line", { x1: MAST_X - 14, x2: MAST_X + 14, y1: dMastTop, y2: dMastTop, stroke: "var(--ink-3)", "stroke-width": 3 });
-del("text", { x: MAST_X - 20, y: dMastTop - 8, "text-anchor": "end", fill: "var(--west)", "font-size": 12, "font-weight": 600 }).textContent = `mast top ${DEPLOY.MAST_TOP_M} m (estimated)`;
+del("text", { x: MAST_X - 20, y: dMastTop - 8, "text-anchor": "end", fill: "var(--west)", "font-size": 12, "font-weight": 600 }).textContent = `existing mast top ${DEPLOY.MAST_TOP_M} m (reference)`;
 
 del("rect", { x: MAST_X - 110, y: DECK_Y - 30, width: 62, height: 30, rx: 4, fill: "var(--paper)", stroke: "var(--ink-3)", "stroke-width": 1.25 });
 del("text", { x: MAST_X - 79, y: DECK_Y - 11, "text-anchor": "middle", fill: "var(--ink-2)", "font-size": 12 }).textContent = "winch";
@@ -1584,6 +1585,7 @@ function drawDeploy() {
   $("dTF").textContent = `${fmt(L.side, 1)} kN`;
   $("dTFs").textContent = "whole kite force while filling, × 1.16 gust";
   $("dTM").textContent = `${fmt(L.M)} kN·m`;
+  $("dTP").textContent = `${fmt(L.side, 1)} kN·m/m`;
   $("dTMs").textContent = `${MONTHS[state.m]}, near ${W.near}, ${state.leg ? "westbound" : "eastbound"}`;
   $("dWind").innerHTML =
     `<div><span>True wind at the kite (${fmt(W.z, 1)} m up)</span><b class="num">${fmt(W.Vt, 1)} m/s</b><i>from ${W.tf}</i></div>` +
