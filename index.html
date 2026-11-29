@@ -218,12 +218,12 @@ mjx-container svg { display: inline-block; }
   </div>
   <div data-tab="thrust">
   <h1>Kite Thrust Model V2</h1>
-  <div class="eyebrow">Project Kite, OCEN 407</div>
-  <p class="sub">How much a towing kite pulls the <b>Hanwha MT-50</b> MR tanker on Houston ⇄ Rotterdam, month by month and point by point, using the team's ERA5 monthly winds. Kite area sits in the bar that follows you down the page; the other design inputs are just below it. Lock any slider you don't want bumped. Everything else lives in the code.</p>
+  <div class="eyebrow">Project Kite, OCEN 406</div>
+  <p class="sub">How much a towing kite pulls the <b>Solar Susie</b> MR tanker on Houston ⇄ Rotterdam, month by month and point by point, using the team's ERA5 monthly winds. Kite area sits in the bar that follows you down the page; the other design inputs are just below it. Lock any slider you don't want bumped. Everything else lives in the code.</p>
   </div>
   <div data-tab="deploy" hidden>
   <h1>Kite Deployment: Foremast Base Moment</h1>
-  <div class="eyebrow">Project Kite, OCEN 407</div>
+  <div class="eyebrow">Project Kite, OCEN 406</div>
   <p class="sub">While the kite is held on the existing foremast before release, its sideways force bends the mast. The kite goes up open and fills like a flag, so the whole of its force can push sideways until it is released at the top. <b>Drag the kite up or down the mast</b> to change its height. The wind comes from the month, position and leg below (shared with the Thrust model tab), and the kite area from the bar that follows you down the page.</p>
   </div>
 </div>
@@ -334,7 +334,7 @@ mjx-container svg { display: inline-block; }
   </div>
   <article class="deriv">
     <p class="note" style="margin-bottom:10px">Numbers quoted in the text below use the default inputs (350 m tether, 25°, L/D 3.5, 1 MN cap). The worked example in step 9 uses whatever the sliders are set to.</p>
-    <p class="lede">The page answers one question: for a kite of area \(A\), how much along-track pull \(T\) does the MT-50 get at a given point and month, and what is that worth over a year? Each step adds one piece of physics. The model is the circle-centre version of Traut et al. (2014), which treats the kite as massless and flying fast loops across the wind.</p>
+    <p class="lede">The page answers one question: for a kite of area \(A\), how much along-track pull \(T\) does the Solar Susie get at a given point and month, and what is that worth over a year? Each step adds one piece of physics. The model is the circle-centre version of Traut et al. (2014), which treats the kite as massless and flying fast loops across the wind.</p>
 
     <h3><span class="n">1</span>Wind at kite height</h3>
     <p>ERA5 reports wind 10 m above the sea. The kite flies at the end of an \(L = 350\) m tether at elevation \(\varepsilon = 25^\circ\), so it sits at</p>
@@ -362,7 +362,7 @@ mjx-container svg { display: inline-block; }
         <g fill="var(--wind)"><polygon points="518,190 512,187 512,193"/><polygon points="531,160 525,157 525,163"/><polygon points="536,120 530,117 530,123"/><polygon points="539,80 533,77 533,83"/><polygon points="541,40 535,37 535,43"/></g>
         <path d="M500 196 C512 190 526 165 532 120 S537 50 538 30" fill="none" stroke="var(--wind)" stroke-dasharray="2 3"/>
         <text class="sm" x="486" y="220">V(h)</text>
-        <text class="sm" x="40" y="220">MT-50, bow tow point</text>
+        <text class="sm" x="40" y="220">Solar Susie, bow tow point</text>
       </svg>
       <figcaption>Side view. The tether leaves the bow at elevation ε; the wind profile on the right grows with height, so the kite works in faster air than the 10 m data.</figcaption>
     </figure>
@@ -503,7 +503,7 @@ mjx-container svg { display: inline-block; }
     <h3><span class="n">8</span>Along the route, over a year</h3>
     <p>The route is great-circle legs between the six waypoints, 4,836 nm in total. Between waypoints \(U\), \(V\) and \(\sigma\) are interpolated linearly with distance, and the heading at each point is the great-circle course (westbound adds 180°). The annual mean thrust for each leg averages 120 equally spaced points times 12 months, so every mile counts equally. Then</p>
     <div class="eq">\[ P = \frac{T\,V_s}{\eta_D}, \qquad \text{saving} = \frac{P}{6{,}970\ \text{kW}}, \]</div>
-    <p>where 6,970 kW is 85% MCR, the MT-50's power at 14.5 kn. The default \(\eta_D = 1\) is conservative: it ignores the propeller's efficiency, which roughly offsets the drift and rudder drag the model leaves out. Setting <code class="mono">ETA_D: 0.7</code> credits the propeller and raises every saving by about 40%. Fuel saved per year:</p>
+    <p>where 6,970 kW is 85% MCR, the Solar Susie's power at 14.5 kn. The default \(\eta_D = 1\) is conservative: it ignores the propeller's efficiency, which roughly offsets the drift and rudder drag the model leaves out. Setting <code class="mono">ETA_D: 0.7</code> credits the propeller and raises every saving by about 40%. Fuel saved per year:</p>
     <div class="eq">\[ m_\text{fuel} = \bar P_\text{rt}\; t_\text{sail}\;\text{SFOC}, \qquad t_\text{sail} = 2\cdot\frac{4836\ \text{nm}}{14.5\ \text{kn}}\cdot 10\ \text{trips} \approx 6{,}670\ \text{h}. \]</div>
 
     <h3><span class="n">9</span>The numbers at your selected point</h3>
@@ -607,7 +607,7 @@ const CONFIG = {
   SAMPLES: 512,              // wind samples per month and point (scatter model)
   ROUTE_SAMPLES: 120,        // points along the route for the annual average
 
-  // Ship: Hanwha MT-50, MAN 6S50ME-B9.2
+  // Ship: Solar Susie, MAN 6S50ME-B9.2
   SHIP_SPEED_KN: 14.5,       // service speed [kn]
   ME_POWER_KW: 6970,         // main-engine power at that speed, 85% MCR [kW]
   ETA_D: 1.0,                // propulsive efficiency credit (1.0 conservative, 0.7 typical)

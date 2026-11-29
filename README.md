@@ -1,6 +1,6 @@
 # Project Kite: Kite Thrust Model V2
 
-Interactive model of towing-kite thrust for the Hanwha MT-50 MR tanker on the Houston ⇄ Rotterdam route (Texas A&M OCEN 407 capstone).
+Interactive model of towing-kite thrust for the Solar Susie MR tanker on the Houston ⇄ Rotterdam route (Texas A&M OCEN 406 capstone).
 
 **Open the page:** see the GitHub Pages link in this repo's About panel, or open `index.html` in any browser.
 
