@@ -219,7 +219,7 @@ mjx-container svg { display: inline-block; }
   <div data-tab="thrust">
   <h1>Kite Thrust Model V2</h1>
   <div class="eyebrow">Project Kite, OCEN 406</div>
-  <p class="sub">How much a towing kite pulls the <b>Solar Susie</b> MR tanker on Houston ⇄ Rotterdam, month by month and point by point, using the team's ERA5 monthly winds. Kite area sits in the bar that follows you down the page; the other design inputs are just below it. Lock any slider you don't want bumped. Everything else lives in the code.</p>
+  <p class="sub">How much a towing kite pulls the <b>Solar Susie</b> MR tanker on Houston ⇄ Rotterdam, month by month and point by point, using the team's ERA5 monthly winds.</p>
   </div>
   <div data-tab="deploy" hidden>
   <h1>Kite Deployment: Foremast Base Moment</h1>
@@ -246,7 +246,6 @@ mjx-container svg { display: inline-block; }
 <section id="design" style="margin-top:22px">
   <div class="sec-head">
     <h2>Design inputs</h2>
-    <p>Defaults are Traut et al. (2014). Locked sliders can't be moved until unlocked.</p>
   </div>
   <div class="inputs" id="inputs"></div>
 </section>
@@ -254,7 +253,6 @@ mjx-container svg { display: inline-block; }
 <section id="annual">
   <div class="sec-head">
     <h2>Average over a year</h2>
-    <p>Both legs, every month, distance-weighted along the route</p>
   </div>
   <div class="tiles">
     <div class="tile lead"><div class="k">Round trip</div><div class="v" id="tRt">–</div><div class="s" id="tRtS">of main-engine power</div></div>
@@ -283,7 +281,6 @@ mjx-container svg { display: inline-block; }
 <section id="point">
   <div class="sec-head">
     <h2>Anywhere on the route</h2>
-    <p>Pick a month and a spot; the dial shows the wind the kite sees there</p>
   </div>
   <div class="pt-ctl">
     <div class="ctl">
@@ -327,13 +324,22 @@ mjx-container svg { display: inline-block; }
   </div>
 </section>
 
+<section id="numbers">
+  <div class="sec-head">
+    <h2>The numbers at your selected values</h2>
+  </div>
+  <article class="deriv">
+    <p>This follows steps 1–6 of the model below for the typical condition at the point and month picked above: the monthly mean speed blowing from the dominant direction. It updates with the sliders.</p>
+    <div id="worked"></div>
+  </article>
+</section>
+
 <section id="model">
   <div class="sec-head">
     <h2>How the model works</h2>
-    <p>Built up one piece at a time; the thrust equation lands in step 5</p>
   </div>
   <article class="deriv">
-    <p class="note" style="margin-bottom:10px">Numbers quoted in the text below use the default inputs (350 m tether, 25°, L/D 3.5, 1 MN cap). The worked example in step 9 uses whatever the sliders are set to.</p>
+    <p class="note" style="margin-bottom:10px">Numbers quoted in the text below use the default inputs (350 m tether, 25°, L/D 3.5, 1 MN cap). The worked example above uses whatever the sliders are set to.</p>
     <p class="lede">The page answers one question: for a kite of area \(A\), how much along-track pull \(T\) does the Solar Susie get at a given point and month, and what is that worth over a year? Each step adds one piece of physics. The model is the circle-centre version of Traut et al. (2014), which treats the kite as massless and flying fast loops across the wind.</p>
 
     <h3><span class="n">1</span>Wind at kite height</h3>
@@ -506,11 +512,7 @@ mjx-container svg { display: inline-block; }
     <p>where 6,970 kW is 85% MCR, the Solar Susie's power at 14.5 kn. The default \(\eta_D = 1\) is conservative: it ignores the propeller's efficiency, which roughly offsets the drift and rudder drag the model leaves out. Setting <code class="mono">ETA_D: 0.7</code> credits the propeller and raises every saving by about 40%. Fuel saved per year:</p>
     <div class="eq">\[ m_\text{fuel} = \bar P_\text{rt}\; t_\text{sail}\;\text{SFOC}, \qquad t_\text{sail} = 2\cdot\frac{4836\ \text{nm}}{14.5\ \text{kn}}\cdot 10\ \text{trips} \approx 6{,}670\ \text{h}. \]</div>
 
-    <h3><span class="n">9</span>The numbers at your selected point</h3>
-    <p>This follows steps 1–6 for the typical condition at the point and month picked above: the monthly mean speed blowing from the dominant direction. It updates with the sliders.</p>
-    <div id="worked"></div>
-
-    <h3><span class="n">10</span>What it leaves out</h3>
+    <h3><span class="n">9</span>What it leaves out</h3>
     <ul class="tight">
       <li>Tether weight, sag and air drag. Without them a longer tether only adds altitude and never costs anything, so the tether-length slider overstates the gain from a longer line.</li>
       <li>Kite mass and gravity, and the 10° flight circle (the model evaluates its centre; Traut's step-by-step version is within about 4%).</li>
@@ -520,7 +522,7 @@ mjx-container svg { display: inline-block; }
       <li>Launch and recovery time, port time and speed changes (the ship always makes 14.5 kn).</li>
     </ul>
 
-    <h3><span class="n">11</span>Changing everything else</h3>
+    <h3><span class="n">10</span>Changing everything else</h3>
     <p>Every fixed value sits in one <code class="mono">CONFIG</code> block at the top of the script; edit it in the HTML file and reload. The values marked <b>slider</b> are only start values. The <code class="mono">SLIDERS</code> block right below <code class="mono">CONFIG</code> sets each slider's range and whether it starts locked.</p>
     <div class="tbl"><table class="cfg" id="cfgTable"><thead><tr><th>Key</th><th>Value</th><th>Meaning</th></tr></thead><tbody></tbody></table></div>
     <p class="note" style="margin-top:14px">References: Traut et al., Applied Energy 113 (2014) 362–372 · Loyd, J. Energy 4 (1980) · ERA5 via Open-Meteo, team sheet "Route1 Houston to Rotterdam".</p>
@@ -568,7 +570,7 @@ mjx-container svg { display: inline-block; }
 </section>
 
 <section>
-  <div class="sec-head"><h2>How it's calculated</h2><p>Quasi-static, kite held at the grip while it fills</p></div>
+  <div class="sec-head"><h2>How it's calculated</h2></div>
   <div class="dp-eq" id="dEq"></div>
 </section>
 </div>
